@@ -13,6 +13,8 @@ Arranque (Powershell Windows):
     python -m venv env
 2/ Activamos el entorno: 
     .\env\Scripts\Activate.ps1
+3/ instalamos dependencia externa click para la CLI: 
+    pip install click
 
 
 Para ejecutar comandos del CLI: 
@@ -29,4 +31,18 @@ También habia pensado en generar el informe mientras se colocan los docuentos e
 Después he pensado que este proceso puede ser algo tedioso y complicado para un modelo IA pequeño de bajo coste, al tener que ser un proceso gratuito y eso podría dar algo de inconsistencia al proyecto. Por eso se me ha ocurrido lo siguiente: 
 Hacerlo con una función interna de python. La idea es recorrer los .md con pathlib ..... (desarrollar proceso)
 
-Para probar que funciona bien la clasificación por clientes lo que hice fue crear un comando en CLI y ver que todo se imprimía bien por pantalla en la terminal. 
+Para probar que funciona bien la clasificación por clientes lo que hice fue crear un comando en CLI y ver que todo se imprimía bien por pantalla en la terminal. Al ejecutar la prueba la primera vez me salta el aviso:
+        Revisa el campo CLIENTE en notas_reunion.txt.
+        Revisa el campo CLIENTE en vacio.txt.
+Esto se debe a que el campo CLLIENTE en estos archivos no existe, así que tengo que cambiar la funcion de clasificación para meterlos en una carpeta llamada incidencias y que al ejecutar el comando salga todo clasificado aunque este campo no salga en estos documentos. Para ello añado esto en la funcion de clasificación: 
+        
+        if not cliente or cliente == ".." or Path(cliente).name != cliente:
+            incidencias = salida / "incidencias"  # Construye clientes/incidencias.
+            incidencias.mkdir(parents=True, exist_ok=True)  # Crea o reutiliza la carpeta.
+            move(documento, incidencias)  # Mueve la ficha y conserva su nombre.
+            print(f"Revisa {documento.name} en {incidencias}.")  # Indica dónde revisarla.
+            continue  # Pasa al siguiente archivo.
+
+Con la primera configuracion que he hecho me he dado cuenta tambien que si ponia move(documento, carpeta) la carpeta inbox se quedaba vacía al moverse todo a clientes y eso no permitía hacer varias pruebas, es decir ejecutar varias veces el comando para que se vea que lo haga bien todas. Asi que he quitado esa linea de codigo de la funcion y he añadido un comando para borrar la carpeta clientes que se crea y asi poder volver a crearla
+
+Todo se ejecuta desde la raiz del directorio 
