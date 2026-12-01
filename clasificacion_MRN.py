@@ -27,18 +27,4 @@ def agrupar_MRN():  # Organiza los documentos por expedientes según el MRN dent
             carpeta_MRN = carpeta_cliente / f"MRN_{MRN}"  # Escribe el nombre de la subcarpeta de cada cliente: MRN_XXXX
             carpeta_MRN.mkdir(exist_ok=True)  # Crea la subcarpeta o reutiliza la existente.
             destino = carpeta_MRN / documento.name  # Construye la ruta final de la ficha.
-            move(documento, carpeta_MRN)  # Mueve la copia a su carpeta de MRN y conserva su nombre.
-
-    if clientes.is_dir():  # Comprueba que existe la carpeta clientes/.
-        print("\nclientes/")  # Deja una línea en blanco y muestra la carpeta principal.
-
-        for ruta in sorted(clientes.iterdir()):  # Recorre el contenido de clientes/ en orden.
-            if ruta.is_dir():  # Muestra solo las subcarpetas.
-                print(f"   {ruta.name}/")  # Escribe el nombre de la carpeta de cada cliente.
-
-                for subcarpeta in sorted(ruta.iterdir()):  # Entra en la carpeta del cliente.
-                    if subcarpeta.is_dir():  # Selecciona solo las subcarpetas.
-                        print(f"       {subcarpeta.name}/")  # Muestra cada carpeta de MRN.
-
-    else:  # Entra aquí si todavía no existe clientes/.
-        print("Todavía no se ha creado la carpeta clientes/")
+            move(documento, carpeta_MRN)  # Mueve la copia a su carpeta de MRN y conserva su nombre. 
