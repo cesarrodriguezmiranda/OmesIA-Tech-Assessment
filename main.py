@@ -2,7 +2,8 @@ import click #librería para crear interfaces de línea de comandos
 
 from pathlib import Path 
 from shutil import rmtree  # Librería nativa de Python, sirve para borrar una carpeta y todo lo que contiene.
-from clasificacion_cliente import agrupar_clientes  # Importa la función de clasificación.
+from clasificacion_cliente import agrupar_clientes  # Importa la función de clasificación de clientes.
+from clasificacion_MRN import agrupar_MRN  # Importa la función de clasificación de MRNs.
 
 @click.group() #Crear grupo de comandos
 def main():
@@ -15,7 +16,8 @@ def saluda_usuarios():
 
 @main.command("clientes")  # Registra el comando clientes.
 def clientes():  # Click ejecuta esta función al usar ese comando.
-    agrupar_clientes()  # Crea las carpetas de cliente y mueve los .txt.
+    agrupar_clientes()  # Primero crea las carpetas de cliente y mueve los .txt.
+    agrupar_MRN() # Después crea las subcarpetas de MRN y mueve los .txt a su carpeta correspondiente.
 
 
 @main.command("borrar-clientes")  # Registra el comando borrar-clientes.

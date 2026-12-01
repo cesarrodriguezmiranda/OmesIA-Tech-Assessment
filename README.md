@@ -50,3 +50,5 @@ Todo se ejecuta desde la raiz del directorio
 Al hacer la clasificacion de clientes me he dado cuenta de que no todos los archivos de inbox son txt, así que añado a la función también la posibilidad de que sea .tmp . Para ello paso de esto:  for documento in sorted(origen.glob("*.txt")): 
 A esto:     for documento in sorted(list(origen.glob("*.txt")) + list(origen.glob("*.tmp"))):  # Junta y ordena los archivos.
 Se usa list por que reune los resultados, para que despues + pueda juntar las dos listas 
+
+En la clasificacion de MRN ya no se usa copy2 sino move ya que no pasa nada por mover el documento a la subcarpeta. La cosa es antes de cada ejecucion borrar la carpeta clientes y volver a crearla de forma consistente 
