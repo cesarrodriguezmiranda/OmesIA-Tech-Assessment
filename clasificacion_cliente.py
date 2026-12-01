@@ -7,7 +7,7 @@ def agrupar_clientes():
     origen = Path("inbox")  # Carpeta donde se encuentran los archivos .txt.
     salida = Path("clientes")  # Carpeta donde quedarán las carpetas de cada cliente.
 
-    for documento in sorted(origen.glob("*.txt")):  # Busca los .txt de la carpeta de origen (inbox).
+    for documento in sorted(list(origen.glob("*.txt")) + list(origen.glob("*.tmp"))):  # Busca los .txt y .tmp de la carpeta de origen (inbox).
 
         texto = documento.read_text(encoding="utf-8-sig")  # Lee el contenido del archivo txt.
         cliente = ""  # Reinicia la variable cliente al empezar cada archivo.

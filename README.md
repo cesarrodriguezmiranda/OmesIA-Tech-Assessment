@@ -46,3 +46,7 @@ Esto se debe a que el campo CLLIENTE en estos archivos no existe, así que tengo
 Con la primera configuracion que he hecho me he dado cuenta tambien que si ponia move(documento, carpeta) la carpeta inbox se quedaba vacía al moverse todo a clientes y eso no permitía hacer varias pruebas, es decir ejecutar varias veces el comando para que se vea que lo haga bien todas. Asi que he quitado esa linea de codigo de la funcion y he añadido un comando para borrar la carpeta clientes que se crea y asi poder volver a crearla
 
 Todo se ejecuta desde la raiz del directorio 
+
+Al hacer la clasificacion de clientes me he dado cuenta de que no todos los archivos de inbox son txt, así que añado a la función también la posibilidad de que sea .tmp . Para ello paso de esto:  for documento in sorted(origen.glob("*.txt")): 
+A esto:     for documento in sorted(list(origen.glob("*.txt")) + list(origen.glob("*.tmp"))):  # Junta y ordena los archivos.
+Se usa list por que reune los resultados, para que despues + pueda juntar las dos listas 

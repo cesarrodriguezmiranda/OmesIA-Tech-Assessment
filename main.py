@@ -24,9 +24,9 @@ def borrar_clientes():
 
     if carpeta.is_dir():  # Comprueba si existe la carpeta.
         rmtree(carpeta)  # Borra clientes/ con todos sus archivos y subcarpetas.
-        print("Carpeta clientes/ borrada.")  # Confirma el borrado.
+        print("Carpeta clientes/ borrada.") 
     else:  # Si la carpeta todavía no existe.
-        print("Todavía no existe la carpeta clientes/.")  # Muestra el aviso.
+        print("Todavía no existe la carpeta clientes/.")  
 
 
 if __name__ == "__main__":
