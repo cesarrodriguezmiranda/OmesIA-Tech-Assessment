@@ -38,7 +38,13 @@ def generar_informe():  # Genera el informe por MRN.
                 "Documentos ausentes": ausentes,  # Nombres obligatorios que faltan.
                 "Estado": estado,  # Completo o Incompleto.
             })
-
+    for incidencia in sorted(Path("clientes/incidencias").glob("*")):  # Recorre la carpeta de incidencias.
+        if incidencia.is_file():  # Selecciona solo los archivos.
+            informe.append({  # Añade este expediente al informe.
+                "Fichero": [incidencia.name],  # Guarda el nombre del archivo de incidencia.
+                "Problema detectado": "Error al procesar el archivo.",  # Explica el motivo de la incidencia.
+                "Decisión adoptada": "Revisar manualmente.",  # Sugiere la acción a realizar.
+            })
 
 # El siguiente bloque de código guarda el informe en un archivo JSON y en un archivo TXT, y devuelve el texto del informe para mostrarlo en la CLI.
 
