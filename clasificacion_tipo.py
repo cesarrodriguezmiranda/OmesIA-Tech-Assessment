@@ -1,4 +1,4 @@
-from pathlib import Path  
+from pathlib import Path  # Librería nativa de Python para trabajar con archivos y carpetas.
 
 def nombre_tipo():  # Cambia el nombre de cada documento según su tipo.
 

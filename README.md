@@ -45,7 +45,7 @@ Esto se debe a que el campo CLLIENTE en estos archivos no existe, así que tengo
 
 Con la primera configuracion que he hecho me he dado cuenta tambien que si ponia move(documento, carpeta) la carpeta inbox se quedaba vacía al moverse todo a clientes y eso no permitía hacer varias pruebas, es decir ejecutar varias veces el comando para que se vea que lo haga bien todas. Asi que he quitado esa linea de codigo de la funcion y he añadido un comando para borrar la carpeta clientes que se crea y asi poder volver a crearla
 
-Todo se ejecuta desde la raiz del directorio 
+Todo se ejecuta desde la raiz del directorio. Comentar también que valoré la posibilidad de escribir todas las clasificaciones en el mismo archivo .py pero consideré que era más limpio hacerlo de esta forma
 
 Al hacer la clasificacion de clientes me he dado cuenta de que no todos los archivos de inbox son txt, así que añado a la función también la posibilidad de que sea .tmp . Para ello paso de esto:  for documento in sorted(origen.glob("*.txt")): 
 A esto:     for documento in sorted(list(origen.glob("*.txt")) + list(origen.glob("*.tmp"))):  # Junta y ordena los archivos.
@@ -53,4 +53,43 @@ Se usa list por que reune los resultados, para que despues + pueda juntar las do
 
 En la clasificacion de MRN ya no se usa copy2 sino move ya que no pasa nada por mover el documento a la subcarpeta. La cosa es antes de cada ejecucion borrar la carpeta clientes y volver a crearla de forma consistente 
 
-(Al observar los nombres de cada archivo de inbox he vsito que la mayoria empezaba por el tipo seguido de su expediente, por lo que en un inicio he valorado dejar ese nombre tal cual en el docuento al ser ya identificativo. Pero tras seguir mirando he observado que no siempre era así, al empezar algunos por FRA sin ser estas siglas identificativas de ningún tipo de documento con el que estamos trabajando. Esto me ha llevado a realizar un paso mas en la organizacion y clasificacion de ficheros, leer el campo TIPO dentro de cada documento y asignarle como nombre ese mismo campo para tenerlos todos bajo un mismo criterio y organizados de forma clara, esto nos facilita también la construccion del informe que también se nos solicita. Al probar la función nombre_tipo salia un error ya que habia documentos dentro de un mismo expediente que eran del mismo tipo, en un caso era que se habian corregido los bultos así que he tomado la decisión de guardar ambos y si coinciden en nombre guardar un (1) detrás del nombre, si el (1) estáocupado añadir un (2) y así sucesivamente. Es verdad que esto no representa cual de los dos es el documento correcto asi que queda pendiente pensar una posibilidad mejor ) Tras consultarlo con Ismael esto no se puede hacer así 
+Al observar los nombres de cada archivo de inbox he vsito que la mayoria empezaba por el tipo seguido de su expediente, por lo que en un inicio he valorado dejar ese nombre tal cual en el docuento al ser ya identificativo. Pero tras seguir mirando he observado que no siempre era así, al empezar algunos por FRA sin ser estas siglas identificativas de ningún tipo de documento con el que estamos trabajando. Esto me ha llevado a realizar un paso mas en la organizacion y clasificacion de ficheros, leer el campo TIPO dentro de cada documento y asignarle como nombre ese mismo campo para tenerlos todos bajo un mismo criterio y organizados de forma clara, esto nos facilita también la construccion del informe que también se nos solicita. Al probar la función nombre_tipo salia un error ya que habia documentos dentro de un mismo expediente que eran del mismo tipo, en un caso era que se habian corregido los bultos así que he tomado la decisión de guardar ambos y si coinciden en nombre guardar un (1) detrás del nombre, si el (1) estáocupado añadir un (2) y así sucesivamente. Es verdad que esto no representa cual de los dos es el documento correcto asi que queda pendiente pensar una posibilidad mejor. 
+
+A la hora de realizar el informe, al pensar como podria hacerlo se me ocurrieron dos posibilidades. Una era hacerlo directamente con python, usando solamente print, o hacerlo con import json, de manera que se creen los datos de forma estructurada. Tras valorar ambas y ver que eran correctas pensé que aunque pudiese ser un poco más tedioso lo más óptimo para el caso que estamos evaluando sería tener los datos estructurados, ya que pensando más alla del enunciado del caso, considero que este informe no sería el fin de la cadena de estos documentos y por tanto, no sería tan útil tener simplemente un texto plano que se imprima por pantalla. Creo que sería mucho más útil tenerlo estructurado ya que esto ofrece muchas posibilidades para trabajar con el informe posteriormente, pasándoselo a un modelo IA, a una página web o cualquier otra opción, tener la información guardada de forma pura y ordenada nos permite todo esto y luego yo en la CLI elegir como se muestra. También nos ofrece posibilidades como load json() para guardar el informe por si cambia. El problema es que es poco legible por CLI, un json es más tedioso de ver y entender. Así que quiero imprimirlo en la CLI como texto normal. Al intentar hacer esto me ha surgido el problema que quizás el informe sea demasiado largo para mostrarse directamente en la CLI, así que he considerado que la mejor opción sería intentar elaborar un json y d¡tambien un .txt. PAra ello he intentado que en la misma ejecución se genere el json y el txt con el siguiente bloque de código al final de la función que se encarga de generar el informe: 
+
+    with open("informe.json", "w", encoding="utf-8") as archivo_json:  # Abre el JSON para escribir.
+        json.dump(informe, archivo_json, indent=4, ensure_ascii=False)  # Guarda el diccionario.
+
+    texto = "Informe de clasificación\n\n"  # Prepara el título del informe.
+    for campo, valor in informe.items():  # Recorre todos los datos del diccionario.
+        etiqueta = campo.replace("_", " ").capitalize()  # Convierte fichas_en_inbox en Fichas en inbox.
+        texto += f"{etiqueta}: {valor}\n"  # Añade una línea por cada dato.
+
+    with open("informe.txt", "w", encoding="utf-8") as archivo_txt:  # Abre el TXT para escribir.
+        archivo_txt.write(texto)  # Guarda el informe legible.
+
+    return texto  # Devuelve el texto para que main.py pueda mostrarlo.
+
+
+Recorrer las subcarpetas de MRN de cada cliente e imprimir el nombre de cada una de ellas en un campo MRN del informe, por ejemplo MRN: XXXX, luego aprovechar e imprimir en un campo Cliente debajo de cada MRN el CLiente de cada MRN, aprovecghando que eso será leer el nombre de la carpeta en la que estan las carpetas de los MRN, y luego entrar dentro de cada MRN y observar los ficheros que hay, ahi leyendo el nombre, si hay 3 ficheros con unos nombres determinados, el expediente estará completo, entonces, debajo de MRN y Cliente aparecerá un campo Estado, que diga si está completo si contiene esos ttres ficheros que busco o incompleto si falta alguno, debajo de ese Estado, un campo que diga Documentos Encontrados, imprimiendo el nombre de los ficheros de dentro de esa carpeta y otro de documentos ausentes con los que faltan.
+
+La estructura del informe será la siguiente:
+    MRN:
+    Cliente:
+    Documentos encontrados: 
+    Documentos ausentes:
+    Estado:
+
+De esta forma estado se completa con un if sobre documentos encontrados y documentos ausentes tambien, de forma que no haga falta volveer a leer los nombres de los archivos
+
+La primera estructura que habia pensado era:
+    Cliente:
+    MRN:
+    Estado:
+    Documentos encontrados: 
+    Documentos ausentes:
+
+Pero no era tan  óptima.
+
+
+

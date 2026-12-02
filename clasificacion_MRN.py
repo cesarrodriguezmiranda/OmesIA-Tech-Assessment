@@ -1,4 +1,4 @@
-from pathlib import Path  
+from pathlib import Path  # Librería nativa de Python para trabajar con archivos y carpetas.
 from shutil import move  # Permite mover los documentos a las subcarpetas de MRN.
 
 def agrupar_MRN():  # Organiza los documentos por expedientes según el MRN dentro de cada cliente.
@@ -24,7 +24,7 @@ def agrupar_MRN():  # Organiza los documentos por expedientes según el MRN dent
                 print(f"Revisa el MRN en {documento.name}.")  # Avisa de qué documento toca revisar.
                 continue  # Deja este documento en su carpeta de cliente y pasa al siguiente.
 
-            carpeta_MRN = carpeta_cliente / f"MRN_{MRN}"  # Escribe el nombre de la subcarpeta de cada cliente: MRN_XXXX
+            carpeta_MRN = carpeta_cliente / f"{MRN}"  # Escribe el nombre de la subcarpeta de cada cliente: MRN_XXXX
             carpeta_MRN.mkdir(exist_ok=True)  # Crea la subcarpeta o reutiliza la existente.
             destino = carpeta_MRN / documento.name  # Construye la ruta final de la ficha.
             move(documento, carpeta_MRN)  # Mueve la copia a su carpeta de MRN y conserva su nombre. 
