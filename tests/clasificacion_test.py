@@ -4,10 +4,11 @@ from pathlib import Path  # Librería nativa de Python para trabajar con archivo
 from tempfile import TemporaryDirectory  # Permite crear una carpeta temporal de manera nativa.
 
 from clasificacion_cliente import agrupar_clientes  # Importa la función para clasificar los archivos por clientes.
+from clasificacion_MRN import agrupar_MRN  # Importa la función para clasificar las copias de los archivos por MRN.
 
 class TestClasificacion(unittest.TestCase): 
 
-    def comprobar_copia(self, contenido, destino):  # Comprueba que agrupar_clientes copia correctamente el archivo de inbox a la carpeta de clientes y conserva el original.
+    def comprobar_copia(self, contenido, destino, por_mrn=False):  # Comprueba que agrupar_clientes copia correctamente el archivo de inbox a la carpeta de clientes y conserva el original.
         with TemporaryDirectory() as temporal:  # Crea una carpeta temporal que se borra al salir del with.
             raiz = Path(temporal)  # Convierte la ruta temporal en un Path. Para poder unirla usando /.
             inbox = raiz / "inbox"  # Prepara la ruta de entrada de inbox.
@@ -19,7 +20,9 @@ class TestClasificacion(unittest.TestCase):
             carpeta_anterior = Path.cwd()  # Guarda la carpeta de trabajo actual.
             try:  # Ejecuta la clasificación desde la carpeta temporal.
                 os.chdir(raiz)  # Hace que agrupar_clientes encuentre el inbox de prueba.
-                agrupar_clientes()  # Clasifica la ficha.
+                agrupar_clientes()  # Clasifica la ficha por clientes.
+                if por_mrn:  # Ejecuta la clasificación por MRN cuanndo el test lo indica.
+                    agrupar_MRN()  # Mueve la copia a la subcarpeta del MRN.
             finally:  
                 os.chdir(carpeta_anterior)  # Recupera la carpeta de trabajo original.
 
@@ -34,3 +37,8 @@ class TestClasificacion(unittest.TestCase):
     def test_copia_incidencias(self):  # Comprueba que la ficha se copia en la carpeta de incidencias si no tiene cliente.
         contenido = "TIPO:TRANSPORTE\nMRN:26ESEBBLM0LPAL207U\nFECHA:2026-04-19\nNIF-CLIENTE:66061562L\nMERCANCIA:maquinaria agricola\nBULTOS:1\nPESO-KG:16344\n"  # Contenido de ejemplo de la ficha sin el campo CLIENTE.
         self.comprobar_copia(contenido, "incidencias")  # Espera la copia en clientes/incidencias/.
+
+    def test_copia_mrn(self):  # Comprueba que la ficha acaba clasificada en la subcarpeta del MRN.
+        contenido = "CLIENTE:Textil Manresa SA\nMRN:26ESEBBLM0LPAL207U\n"  # Campos de prueba.
+        destino = Path("Textil Manresa SA") / "26ESEBBLM0LPAL207U"  # Ruta dentro de clientes/.
+        self.comprobar_copia(contenido, destino, por_mrn=True)  # Ejecuta la clasificación por MRN y cliente.
