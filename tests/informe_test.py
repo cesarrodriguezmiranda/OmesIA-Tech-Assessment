@@ -1,7 +1,7 @@
 import unittest  # Herramienta nativa de Python para escribir y ejecutar tests.
-import json  # Permite leer los datos del informe JSON de manera nativa.
+import json   # Librería nativa de Python para trabajar con archivos JSON. Permite guardar y leer datos en formato JSON.
 import os  # Permite cambiar la carpeta de trabajo durante la prueba de manera nativa.
-from pathlib import Path  # Permite construir la ruta del fichero de manera nativa.
+from pathlib import Path  # Librería nativa de Python para trabajar con archivos y carpetas.
 from tempfile import TemporaryDirectory  # Permite crear una carpeta temporal de manera nativa.
 
 from informe import detectar_problema, generar_informe  # Importa las funciones que se van a probar.
@@ -9,7 +9,7 @@ from informe import detectar_problema, generar_informe  # Importa las funciones 
 obligatorios = ["DUA.txt", "FACTURA.txt", "PACKING.txt"]  # Los tres documentos obligatorios para considerar completo el expediente.
 opcionales = ["TRANSPORTE.txt", "CERTORIGEN.txt"]  #Los documentos opcionales para el expediente.
 
-class TestInforme(unittest.TestCase):  # Agrupa las pruebas del informe.
+class TestInforme(unittest.TestCase):  
 
     def test_txt_vacio(self):  # Test para comprobar que la función detectar_problema devuelve el mensaje correcto para un fichero .txt vacío.
         with TemporaryDirectory() as carpeta:  # Crea una carpeta que se borra al salir del with.
@@ -21,7 +21,7 @@ class TestInforme(unittest.TestCase):  # Agrupa las pruebas del informe.
             self.assertEqual(resultado, "Documento completamente vacío") # Compara el mensaje que devuelve la función con el esperado.
 
     def test_txt_sin_etiquetas(self):  # Test para comprobar que la función detectar_problema devuelve el mensaje correcto para un fichero .txt con texto pero sin etiquetas conocidas.
-        with TemporaryDirectory() as carpeta:  # Crea una carpeta que se borra al salir del with.
+        with TemporaryDirectory() as carpeta:  # Crea una carpeta temporal que se borra al salir del with.
             fichero = Path(carpeta) / "sin_etiquetas.txt"  # Prepara la ruta del fichero.
             fichero.write_text("Este es un texto de prueba sin etiquetas.", encoding="utf-8")  # Crea el fichero con texto, pero sin etiquetas.
 
@@ -60,7 +60,7 @@ class TestInforme(unittest.TestCase):  # Agrupa las pruebas del informe.
                 (carpeta / nombre).write_text("Prueba", encoding="utf-8")  # Crea cada archivo .txt en la ruta clientes\nombre_cliente\MRN\XXXX.txt, con un texto genérico "Prueba".
 
             carpeta_anterior = Path.cwd()  # Guarda la carpeta de trabajo actual.
-            try:  # Permite volver a la carpeta anterior incluso si hay un error.
+            try:  # Genera el informe con los datos de prueba desde la carpeta temporal.
                 os.chdir(raiz)  # Hace que generar_informe busque clientes/ en la carpeta temporal.
                 generar_informe()  # Escribe los dos informes de prueba, txt y json.
             finally: 
