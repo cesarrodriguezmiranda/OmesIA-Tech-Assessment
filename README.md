@@ -92,4 +92,7 @@ La primera estructura que habia pensado era:
 Pero no era tan  óptima.
 
 
+Para elaborar los tests he comenzado con informe_test.py, para testar las funcionalidades de informe. Lo primero que hice fue añadir las bibliotecas necesarias para poder llevar a cabo los test y posteriormente construí las pruebas de la funcion detectar_problema, pasandole diferentes archivos temporales, para comprobar que todas las salidas eran las correctas. Dentro de estas pruebas también me interesaba probar la funcion de generar_informe, pasando tambien archivos temporales para ver como respondia. Lo primero que hice fue probar que funcionaba bien lo de documentos encontrados, ausentes, estado, mrn y cliente. 
+
+
 

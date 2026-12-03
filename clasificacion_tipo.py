@@ -35,6 +35,7 @@ def nombre_tipo():  # Cambia el nombre de cada documento según su tipo.
             if destino != documento:  # Comprueba que el nombre va a cambiar.
                 documento.rename(destino)  # Renombra la ficha.
 
+# El siguiente bloque de código muestra en la terminal la estructura de carpetas y subcarpetas de clientes/ y los documentos que hay en cada MRN.
     if clientes.is_dir():  # Comprueba que existe la carpeta clientes/.
         print("\nclientes/")  # Deja una línea en blanco y muestra la carpeta principal.
 
