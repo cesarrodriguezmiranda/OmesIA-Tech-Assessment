@@ -1,4 +1,4 @@
-import click #librería para crear interfaces de línea de comandos
+import click #librería externa para crear interfaces de línea de comandos.
 
 from pathlib import Path 
 from shutil import rmtree  # Librería nativa de Python, sirve para borrar una carpeta y todo lo que contiene.
@@ -8,13 +8,9 @@ from clasificacion_tipo import nombre_tipo  # Importa la función de clasificaci
 from informe import generar_informe  # Importa la función de generación de informes.
 
 
-@click.group() #Crear grupo de comandos
+@click.group() #Crear grupo de comandos.
 def main():
     pass 
-
-@main.command() #Crear comando 
-def saluda_usuarios():
-    print("¡Hola, usuarios!")
 
 
 @main.command("clientes")  # Registra el comando clientes.
@@ -26,7 +22,6 @@ def clientes():  # Click ejecuta esta función al usar ese comando.
 @main.command("borrar-clientes")  # Registra el comando borrar-clientes.
 def borrar_clientes(): 
     carpeta = Path("clientes")  # Busca clientes/ desde la carpeta de la terminal.
-
     if carpeta.is_dir():  # Comprueba si existe la carpeta.
         rmtree(carpeta)  # Borra clientes/ con todos sus archivos y subcarpetas.
         print("Carpeta clientes/ borrada.") 
@@ -35,17 +30,15 @@ def borrar_clientes():
 
 @main.command("informe")  # Registra el comando informe.
 def informe():  # Click ejecuta esta función al usar ese comando.
-
     carpeta = Path("clientes")  # Busca clientes/ desde la carpeta de la terminal.
     if not carpeta.is_dir():  # Comprueba si no existe la carpeta.
         print("Todavía no existe la carpeta clientes/.")
     else:  # Si la carpeta existe.
             texto = generar_informe()  # Genera el informe y lo guarda en informe.json y en informe.txt.
-            print(texto)  # Muestra el informe en la terminal.
+            print(texto)  # Muestra el informe de texto en la terminal (informe.txt).
              
 @main.command("borrar-informe")  # Registra el comando borrar-informe.
 def borrar_informe(): 
-
     for nombre in ["informe.json", "informe.txt"]:  # Recorre los dos informes.
         archivo = Path(nombre)  # Busca el archivo en la carpeta actual.
         if archivo.is_file():  # Comprueba si el archivo existe.
@@ -53,7 +46,6 @@ def borrar_informe():
             print(f"{nombre} borrado.")  # Confirma cuál se ha borrado.
         else:  # Si el archivo falta, muestra un aviso y borra el otro.
             print(f"No se encontró el archivo {nombre}.")
-
 
 
 if __name__ == "__main__":

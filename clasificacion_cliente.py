@@ -1,8 +1,7 @@
 from pathlib import Path  # Librería nativa de Python para trabajar con archivos y carpetas.
 from shutil import copy2  # Librería nativa de Python, sirve para copiar archivos y conservar el original en inbox.
 
-def agrupar_clientes():
-    """Crea carpetas de clientes y mueve los .txt a la carpeta correspondiente."""
+def agrupar_clientes():  # Crea carpetas de clientes y mueve los .txt a la carpeta correspondiente.
 
     origen = Path("inbox")  # Carpeta donde se encuentran los archivos .txt.
     salida = Path("clientes")  # Carpeta donde quedarán las carpetas de cada cliente.
@@ -13,7 +12,7 @@ def agrupar_clientes():
         cliente = ""  # Reinicia la variable cliente al empezar cada archivo.
 
         for linea in texto.splitlines():  # Lee el texto línea por línea.
-            if linea.startswith("CLIENTE:"):  # Busca la línea que empieza con CLIENTE, así descartamos NIF-CLIENTE.
+            if linea.startswith("CLIENTE:"):  # Busca la línea que empieza con CLIENTE, así descartamos NIF-CLIENTE también.
                 cliente = linea.split(":")[1]  # Toma lo que hay después de :
                 break  # Deja de buscar tras encontrar el nombre.
 
