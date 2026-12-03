@@ -30,15 +30,19 @@ class TestClasificacion(unittest.TestCase):
             self.assertEqual(original.read_bytes(), datos_originales)  # Verifica que el fichero original está en inbox.
             self.assertEqual(copia.read_bytes(), datos_originales)  # Verifica que la copia está en la carpeta correspondiente.
 
-    def test_copia_cliente(self):  # Comprueba que la ficha se copia en la carpeta del cliente.
+    def test_cliente(self):  # Comprueba que la ficha se copia en la carpeta del cliente.
         contenido = "TIPO:TRANSPORTE\nMRN:26ESEBBLM0LPAL207U\nFECHA:2026-04-19\nNIF-CLIENTE:66061562L\nCLIENTE:Textil Manresa SA\nMERCANCIA:maquinaria agricola\nBULTOS:1\nPESO-KG:16344\n"  # Contenido de ejemplo de la ficha.
         self.comprobar_copia(contenido, "Textil Manresa SA")  # Espera la copia en clientes/Textil Manresa SA/.
 
-    def test_copia_incidencias(self):  # Comprueba que la ficha se copia en la carpeta de incidencias si no tiene cliente.
+    def test_incidencias(self):  # Comprueba que la ficha se copia en la carpeta de incidencias si no tiene cliente.
         contenido = "TIPO:TRANSPORTE\nMRN:26ESEBBLM0LPAL207U\nFECHA:2026-04-19\nNIF-CLIENTE:66061562L\nMERCANCIA:maquinaria agricola\nBULTOS:1\nPESO-KG:16344\n"  # Contenido de ejemplo de la ficha sin el campo CLIENTE.
         self.comprobar_copia(contenido, "incidencias")  # Espera la copia en clientes/incidencias/.
 
-    def test_copia_mrn(self):  # Comprueba que la ficha acaba clasificada en la subcarpeta del MRN.
+    def test_mrn(self):  # Comprueba que la ficha acaba clasificada en la subcarpeta del MRN.
         contenido = "CLIENTE:Textil Manresa SA\nMRN:26ESEBBLM0LPAL207U\n"  # Campos de prueba.
         destino = Path("Textil Manresa SA") / "26ESEBBLM0LPAL207U"  # Ruta dentro de clientes/.
         self.comprobar_copia(contenido, destino, por_mrn=True)  # Ejecuta la clasificación por MRN y cliente.
+
+    def test_incidencias_mrn(self):  # Comprueba que la ficha acaba en la carpeta de incidencias si no tiene MRN pero sí tiene cliente.
+        contenido = "CLIENTE:Textil Manresa SA\n"  # Contenido de ejemplo de la ficha sin el campo MRN.
+        self.comprobar_copia(contenido, "incidencias", por_mrn=True)  # Espera la copia en clientes/incidencias/.
