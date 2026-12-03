@@ -27,17 +27,17 @@ class TestInforme(unittest.TestCase):
 
             resultado = detectar_problema(fichero)  # Ejecuta la función con ese fichero.
 
-            self.assertEqual(resultado, "Contenido Erróneo")  # Compara el mensaje que devuelve la función con el esperado.
+            self.assertEqual(resultado, "Contenido erróneo")  # Compara el mensaje que devuelve la función con el esperado.
 
-    def test_txt_con_etiquetas_incompletas(self):  # Test para comprobar que la función detectar_problema devuelve el mensaje correcto para un fichero .txt con etiquetas pero incompleto.
+    def test_txt_etiquetas_incompletas(self):  # Test para comprobar que la función detectar_problema devuelve el mensaje correcto para un fichero .txt que no tiene todas las etiquetas necesarias para la clasificación.
         with TemporaryDirectory() as carpeta:  # Crea una carpeta que se borra al salir del with.
             fichero = Path(carpeta) / "incompleto.txt"  # Prepara la ruta del fichero.
-            contenido = "TIPO: Documento de prueba\nMRN: 12345\nFECHA: 2024-01-01"  # Contenido con algunas etiquetas pero faltan las otras 5.
+            contenido = "TIPO: Documento de prueba\nMRN: 12345\n"  # Contenido con algunas etiquetas pero falta CLIENTE, no se puede clasificar.
             fichero.write_text(contenido, encoding="utf-8")  # Crea el fichero con contenido incompleto.
 
             resultado = detectar_problema(fichero)  # Ejecuta la función con ese fichero.
 
-            self.assertEqual(resultado, "Campos Insuficientes")  # Compara el mensaje que devuelve la función con el esperado.
+            self.assertEqual(resultado, "Campos insuficientes para la clasificación")  # Compara el mensaje que devuelve la función con el esperado.
 
     def test_archivo_no_compatible(self):  # Test para comprobar que la función detectar_problema devuelve el mensaje correcto para un fichero .txt con todas las etiquetas.
         with TemporaryDirectory() as carpeta:  # Crea una carpeta que se borra al salir del with.

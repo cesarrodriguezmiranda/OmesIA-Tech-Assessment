@@ -10,12 +10,12 @@ def detectar_problema(fichero):  # Devuelve el problema que aparecerá en el inf
     if not contenido:  # Comprueba si está vacío o solo tiene espacios y saltos de línea.
         return "Documento completamente vacío"  # Devuelve el problema detectado.
 
-    etiquetas = ("TIPO:","MRN:", "FECHA:", "NIF-CLIENTE:", "CLIENTE:", "MERCANCIA:", "BULTOS:", "PESO-KG:")  # Campos que deberían aparecer en cada fichero para poder procesarse.
+    etiquetas = ("TIPO:","MRN:","CLIENTE:")  # Campos que deberían aparecer en cada fichero para poder procesarse.
     for linea in contenido.splitlines():  # Revisa el contenido del fichero línea por línea.
         if linea.strip().startswith(etiquetas):  # Busca cualquiera de esas etiquetas.
-            return "Campos Insuficientes"  # Reconoce una ficha que le falta alguno de esos campos.
+            return "Campos insuficientes para la clasificación"  # Reconoce una ficha que le falta alguno de esos campos.
 
-    return "Contenido Erróneo"  # Hay texto, pero ninguna etiqueta conocida para la clasificación.
+    return "Contenido erróneo"  # Hay texto, pero ninguna etiqueta conocida para la clasificación.
 
 def generar_informe():  # Genera el informe para cada MRN.
 
