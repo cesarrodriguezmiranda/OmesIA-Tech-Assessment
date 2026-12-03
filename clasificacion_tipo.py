@@ -53,5 +53,7 @@ def nombre_tipo():  # Cambia el nombre de cada documento según su tipo.
                         for documento in sorted(subcarpeta.glob("*.txt")):  # Busca los .txt de cada MRN.
                             print(f"           {documento.name}")  # Muestra el nombre de cada ficha.
 
+                    elif ruta.name == "incidencias":  # Detecta un archivo de incidencias.
+                        print(f"       {subcarpeta.name}")  # Muestra el archivo debajo de incidencias/.
     else:  # Entra aquí si todavía no existe clientes/.
         print("Todavía no se ha creado la carpeta clientes/")
