@@ -16,7 +16,7 @@ def agrupar_clientes():  # Crea carpetas de clientes y mueve los .txt a la carpe
                 cliente = linea.split(":")[1]  # Toma lo que hay después de :
                 break  # Deja de buscar tras encontrar el nombre.
 
-        if not cliente or cliente == ".." or Path(cliente).name != cliente:  # Comprueba que el nombre encontrado sirve para la carpeta.
+        if not cliente or cliente == ".." or Path(cliente).name != cliente:  # Comprueba que el nombre encontrado no sirve para la carpeta.
             incidencias = salida / "incidencias"  # Construye carpeta de incidencias.
             incidencias.mkdir(parents=True, exist_ok=True)  # Crea o reutiliza la carpeta si hay más de un archivo con incidencias.
             copy2(documento, incidencias)  # Copia el archivo de inbox a clientes/incidencias y conserva su nombre.

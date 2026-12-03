@@ -1,4 +1,5 @@
 from pathlib import Path  # Librería nativa de Python para trabajar con archivos y carpetas.
+from shutil import move  # Permite mover los documentos a incidencias.
 
 def nombre_tipo():  # Cambia el nombre de cada documento según su tipo.
 
@@ -19,8 +20,10 @@ def nombre_tipo():  # Cambia el nombre de cada documento según su tipo.
                     TIPO = linea.split(":")[1].strip()  # Guarda el valor que aparece tras :
                     break  
 
-            if not TIPO or TIPO == ".." or Path(TIPO).name != TIPO:  # Comprueba que el valor del TIPO es correcto para crear la carpeta.
-                print(f"Revisa el TIPO en {documento.name}.")  # Avisa de qué documento toca revisar.
+            if not TIPO or TIPO == ".." or Path(TIPO).name != TIPO:  # Comprueba que el valor del TIPO no es correcto para crear la carpeta.
+                incidencias = clientes / "incidencias"  # Construye carpeta de incidencias.
+                incidencias.mkdir(parents=True, exist_ok=True)  # Crea o reutiliza la carpeta si hay más de un archivo con incidencias.
+                move(documento, incidencias)  # Mueve el archivo a clientes/incidencias al no tener TIPO válido.
                 continue  # Deja este documento en su carpeta de cliente y pasa al siguiente.
 
             nuevo_nombre = TIPO + documento.suffix  # Crea el nombre TIPO.txt si la extensión es .txt.
