@@ -12,12 +12,34 @@ from informe import generar_informe  # Importa la función de generación de inf
 def main():
     pass 
 
+# El siguiente bloque de código muestra en la terminal la estructura de carpetas y subcarpetas de clientes/ y los documentos que hay en cada MRN. No es un comando.
+def mostrar_clientes():  # Muestra en la terminal cómo quedó la clasificación.
+    clientes = Path("clientes")  # Localiza la carpeta de salida.
+    if clientes.is_dir():  # Comprueba que existe la carpeta clientes/.
+        print("\nclientes/")  # Deja una línea en blanco y muestra la carpeta principal.
+
+        for ruta in sorted(clientes.iterdir()):  # Recorre el contenido de clientes/ en orden.
+            if ruta.is_dir():  # Muestra solo las subcarpetas.
+                print(f"   {ruta.name}/")  # Escribe el nombre de la carpeta de cada cliente.
+
+                for subcarpeta in sorted(ruta.iterdir()):  # Entra en la carpeta del cliente.
+                    if subcarpeta.is_dir():  # Selecciona solo las subcarpetas.
+                        print(f"       {subcarpeta.name}/")  # Muestra cada carpeta de MRN.
+
+                        for documento in sorted(subcarpeta.glob("*.txt")):  # Busca los .txt de cada MRN.
+                            print(f"           {documento.name}")  # Muestra el nombre de cada ficha.
+
+                    elif ruta.name == "incidencias":  # Detecta un archivo de incidencias.
+                        print(f"       {subcarpeta.name}")  # Muestra el archivo debajo de incidencias/.
+    else:  # Entra aquí si todavía no existe clientes/.
+        print("Todavía no se ha creado la carpeta clientes/")
 
 @main.command("clientes")  # Registra el comando clientes.
 def clientes():  # Click ejecuta esta función al usar ese comando.
     agrupar_clientes()  # Primero crea las carpetas de cliente y mueve los .txt.
     agrupar_MRN() # Después crea las subcarpetas de MRN y mueve los .txt a su carpeta correspondiente.
     nombre_tipo()  # Finalmente renombra los .txt según su TIPO.
+    mostrar_clientes()  # Muestra en la terminal cómo quedó la clasificación.
 
 @main.command("borrar-clientes")  # Registra el comando borrar-clientes.
 def borrar_clientes(): 

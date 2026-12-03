@@ -37,23 +37,3 @@ def nombre_tipo():  # Cambia el nombre de cada documento según su tipo.
 
             if destino != documento:  # Comprueba que el nombre va a cambiar.
                 documento.rename(destino)  # Renombra la ficha.
-
-# El siguiente bloque de código muestra en la terminal la estructura de carpetas y subcarpetas de clientes/ y los documentos que hay en cada MRN.
-    if clientes.is_dir():  # Comprueba que existe la carpeta clientes/.
-        print("\nclientes/")  # Deja una línea en blanco y muestra la carpeta principal.
-
-        for ruta in sorted(clientes.iterdir()):  # Recorre el contenido de clientes/ en orden.
-            if ruta.is_dir():  # Muestra solo las subcarpetas.
-                print(f"   {ruta.name}/")  # Escribe el nombre de la carpeta de cada cliente.
-
-                for subcarpeta in sorted(ruta.iterdir()):  # Entra en la carpeta del cliente.
-                    if subcarpeta.is_dir():  # Selecciona solo las subcarpetas.
-                        print(f"       {subcarpeta.name}/")  # Muestra cada carpeta de MRN.
-
-                        for documento in sorted(subcarpeta.glob("*.txt")):  # Busca los .txt de cada MRN.
-                            print(f"           {documento.name}")  # Muestra el nombre de cada ficha.
-
-                    elif ruta.name == "incidencias":  # Detecta un archivo de incidencias.
-                        print(f"       {subcarpeta.name}")  # Muestra el archivo debajo de incidencias/.
-    else:  # Entra aquí si todavía no existe clientes/.
-        print("Todavía no se ha creado la carpeta clientes/")
