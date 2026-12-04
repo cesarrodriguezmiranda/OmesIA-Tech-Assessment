@@ -96,3 +96,95 @@ Para elaborar los tests he comenzado con informe_test.py, para testar las funcio
 
 
 
+
+Indice: 
+1/ Introducción 
+2/ Instrucciones de arranque
+3/ Comandos CLI
+4/ Documentación del proceso de pensamiento y decisiones tomadas
+
+
+1/ Introducción:
+
+Este repositorio ha sido creado con la misión de resolver el caso de la prueba técnica para el puesto de Software Developer de OmnesIA. En esta prueba se nos pide desarrollar una aplicación de línea de comandos que procese el contenido de un directorio inbox/, que contiene distintos documentos. Los objetivos que se nos plantean para la CLI son: 
+    . Clasificar los documentos. 
+    . Organizar los archivos por cliente y expediente.
+    . Generar un informe con el estado de los expedientes.
+    . Detectar y reportar documentos que no puedan procesarse.
+    . Poder ejecutarse varias veces sin producir resultados inconsistentes.
+
+En el apartado de documentación del proceso de pensamiento y decisiones tomadas se desarrolla cómo se ha logrado cumplir cada uno de los objetivos. 
+
+
+2/ Instrucciones de arranque: 
+
+En esta sección se comentan los comandos necesarios para llevar a cabo la puesta a punto del proyecto en un entorno Windows (los comandos están escritos para la PowerShell).
+
+1/ Clonar el repositorio 
+    git clone https://github.com/cesarrodriguezmiranda/Omesia-Tech-Assesment.git
+
+2/ Desde la raiz del proyecto activamos un entorno virtual
+    .\env\Scripts\Activate.ps1
+
+3/ Instalamos la dependencia externa CLick para la CLI (su uso está justificado en la sección 4)
+    pip install click 
+
+Una vez realizados estos pasos ya estamos listos para trabajar con el proyecto y ejecutar cada comando de la CLI desarrollada. 
+
+
+3/ Comandos CLI 
+
+En esta sección se redactan los comandos desarrollados para la CLI y sus funciones. Dentro de los comandos que podemos ejecutar en la CLI encontramos: 
+
+    . Organización y clasificación de documentos: 
+        python main.py clientes 
+    Lleva a cabo la organización de los archivos por cliente y expediente, además de la clasificación de cada archivo según su tipo. Al ejecutarlo se muestra en la terminal un árbol con el desglose de carpetas, siguiendo esta estructura: 
+
+    clientes/ 
+        cliente1/
+            expediente1/
+                tipo1.txt
+                tipo2.txt
+            expediente2/
+                tipo1.txt
+        cliente2/
+            expediente1/
+        ...
+        incidencias/
+            doc1.txt
+            ...
+    
+    . Borrado de la carpeta clientes:
+        python main.py borrar-clientes
+    Si todavía no se ha creado la carpeta clientes salta el siguiente aviso: 
+    Todavía no existe la carpeta clientes/
+
+    . Generación del informe: 
+        python main.py informe 
+    Aviso: Se necesita ejecutar primero el comando clientes. Si no se ha ejecutado el comando clientes se mostrará lo siguiente por pantalla: 
+        Todavía no existe la carpeta clientes/
+    Genera el informe que debe incluir el programa, se genera tanto una archivo informe.json como un archivo informe.txt en la raiz del proyecto. En la terminal se muestra por pantalla el contenido de informe.txt, con los siguientes campos para cada expediente: 
+        MRN: 
+        Cliente: 
+        Documentos encontrados:
+        Documentos ausentes:
+        Estado: 
+    Al final del informe se desarrollan las incidencias, con la siguiente estructura para cada una: 
+        Fichero: 
+        Problema detectado:
+        Decisión adoptada: 
+    El archivo informe.json tendrá las mismas estructuras.
+
+    . Borrado de los informes: 
+        python main.py borrar-informe
+    Si todavía no se han generado los informes muestra las siguientes lineas por pantalla:
+        No se encontró el archivo informe.json.
+        No se encontró el archivo informe.txt.
+    Si se existe uno de los informes y el otro no, mostrará el nombre del archivo que si existe como borrado y el que no existe como no encontrado. De la siguiente forma: 
+        No se encontró el archivo informe.json.
+        informe.txt borrado.
+    Si existen ambos informes, se mostrará el siguiente mensaje: 
+        informe.json borrado.
+        informe.txt borrado.
+ 
+ 4/ 

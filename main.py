@@ -32,7 +32,7 @@ def mostrar_clientes():  # Muestra en la terminal cómo quedó la clasificación
                     elif ruta.name == "incidencias":  # Detecta un archivo de incidencias.
                         print(f"       {subcarpeta.name}")  # Muestra el archivo debajo de incidencias/.
     else:  # Entra aquí si todavía no existe clientes/.
-        print("Todavía no se ha creado la carpeta clientes/")
+        print("Todavía no se ha creado la carpeta clientes/") # Muestra un aviso en la terminal.
 
 @main.command("clientes")  # Registra el comando clientes.
 def clientes():  # Click ejecuta esta función al usar ese comando.
@@ -48,13 +48,13 @@ def borrar_clientes():
         rmtree(carpeta)  # Borra clientes/ con todos sus archivos y subcarpetas.
         print("Carpeta clientes/ borrada.") 
     else:  # Si la carpeta todavía no existe.
-        print("Todavía no existe la carpeta clientes/.")  
+        print("Todavía no existe la carpeta clientes/")  
 
 @main.command("informe")  # Registra el comando informe.
 def informe():  # Click ejecuta esta función al usar ese comando.
     carpeta = Path("clientes")  # Busca clientes/ desde la carpeta de la terminal.
     if not carpeta.is_dir():  # Comprueba si no existe la carpeta.
-        print("Todavía no existe la carpeta clientes/.")
+        print("Todavía no existe la carpeta clientes/")
     else:  # Si la carpeta existe.
             texto = generar_informe()  # Genera el informe y lo guarda en informe.json y en informe.txt.
             print(texto)  # Muestra el informe de texto en la terminal (informe.txt).
