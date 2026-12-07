@@ -7,7 +7,7 @@ from main import main  # Importa el grupo de comandos de la CLI.
 
 class TestCLI(unittest.TestCase): 
 
-    def test_comando_clientes(self):  # Comprueba   que la ejecución del comando clientes es correcta y se muestra en la terminal.
+    def test_comando_clientes(self):  # Comprueba que la ejecución del comando clientes es correcta y se muestra en la terminal.
         runner = CliRunner()  # Prepara el ejecutor de comandos.
 
         with runner.isolated_filesystem():  # Crea y usa una carpeta temporal con un nombre automático y la usa como carpeta de trabajo durante la prueba.
@@ -32,7 +32,7 @@ class TestCLI(unittest.TestCase):
             ])
             self.assertIn(arbol_esperado, resultado.output)  # Comprueba que el listado, el orden y la sangría son los esperados.
 
-    def test_comando_informe(self):  # Comprueba que la CLI guarda y muestra el informe como debe.
+    def test_comando_informe(self):  # Comprueba que la CLI muestra el informe como debe.
         runner = CliRunner()  # Prepara el ejecutor de comandos.
 
         with runner.isolated_filesystem():  # Crea y usa una carpeta temporal con un nombre automático y la usa como carpeta de trabajo durante la prueba.
