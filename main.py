@@ -1,4 +1,4 @@
-import click #librería externa para crear interfaces de línea de comandos.
+import click # Librería externa para crear interfaces de línea de comandos.
 
 from pathlib import Path 
 from shutil import rmtree  # Librería nativa de Python, sirve para borrar una carpeta y todo lo que contiene.

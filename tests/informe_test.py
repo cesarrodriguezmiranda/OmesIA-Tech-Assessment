@@ -80,14 +80,14 @@ class TestInforme(unittest.TestCase):
         self.assertCountEqual(expediente["Documentos encontrados"], obligatorios)  # Comprueba que están los tres.
         self.assertCountEqual(expediente["Documentos ausentes"], opcionales)  # Comprueba que faltan los opcionales.
         self.assertEqual(expediente["Estado"], "Completo")  # Los tres obligatorios están presentes, entonces está completo.
-        self.assertIn("Estado: Completo", texto)  # El estado también aparece en el TXT.
+        self.assertIn("Estado: Completo", texto)  # El estado también aparece en el txt.
 
     def test_informe_incompleto(self):  # Deja fuera el tercer documento obligatorio.
-        presentes = obligatorios[:2] + opcionales  # Toma los dos primeros y todos los opcionales.
+        presentes = obligatorios[:2] + opcionales  # Toma los dos primeros obligatorios y todos los opcionales.
         ausentes = [obligatorios[2]]  # El tercer obligatorio es el único que debe faltar.
         expediente, texto = self.generar_informe_de_prueba("Congelados Atlantico SA", "26ESWVVCU6XUX2LFAK", presentes)
 
-        self.assertEqual(expediente["MRN"], "26ESWVVCU6XUX2LFAK")  # Comprueba el MRN de Luis.
+        self.assertEqual(expediente["MRN"], "26ESWVVCU6XUX2LFAK")  # Comprueba el MRN.
         self.assertEqual(expediente["Cliente"], "Congelados Atlantico SA")  # Comprueba el cliente de este expediente.
         self.assertCountEqual(expediente["Documentos encontrados"], presentes)  # Aparecen los creados.
         self.assertCountEqual(expediente["Documentos ausentes"], ausentes)  # Falta el tercero.
